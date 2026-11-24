@@ -85,7 +85,7 @@ class TaskViewSet(AssignedToSignalMixin, OCCResourceMixin, VotedResourceMixin,
     def get_queryset(self):
         qs = super().get_queryset()
         # solution done for removing closed task from list view when search is not there if search is there than closed task should also get searched. done only for project 5 and internal tool sprint and all task sprint.
-        if self.request.QUERY_PARAMS.get("project") == str(ADKRITY_MOBILE_APP_PROJECT_ID) and self.request.QUERY_PARAMS.get("milestone") in ["1", "12"] and not self.request.QUERY_PARAMS.get("q"):
+        if self.request.QUERY_PARAMS.get("project") == str(ADKRITY_MOBILE_APP_PROJECT_ID) and self.request.QUERY_PARAMS.get("milestone") in ["1", "12"] and not self.request.QUERY_PARAMS.get("q") and self.action != 'by_ref':
             closed_ids = list(TaskStatus.objects.filter(project_id=ADKRITY_MOBILE_APP_PROJECT_ID,is_closed=True).values_list("id", flat=True))
             qs = qs.exclude(status_id__in=closed_ids)
         qs = qs.select_related("milestone",
