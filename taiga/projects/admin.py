@@ -241,7 +241,7 @@ class PointsAdmin(admin.ModelAdmin):
 
 
 class UserStoryStatusAdmin(admin.ModelAdmin):
-    list_display = ["project", "order", "name", "is_closed"]
+    list_display = ["id", "project", "order", "name", "is_closed"]
     list_display_links = ["name"]
     raw_id_fields = ["project"]
 

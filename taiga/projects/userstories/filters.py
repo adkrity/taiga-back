@@ -54,7 +54,8 @@ class UserStoryStatusesFilter(filters.StatusesFilter):
 
         # added condition to filter userstories based on status allowed for different teams
         user = request.user
-        if project_id == ADKRITY_PROJECT_ID and not isinstance(user, AnonymousUser):
+        # print(user, ">>>>>>>>>>>>", queryset.count())
+        if project_id and project_id == ADKRITY_PROJECT_ID and user and not isinstance(user, AnonymousUser) and user.id != 19:
             # user = request.user
             user_membership = Membership.objects.filter(project_id=project_id, user=user).last()
             user_role = user_membership.role if user_membership else None
