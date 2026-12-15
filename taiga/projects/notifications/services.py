@@ -277,6 +277,10 @@ def send_sync_notifications(notification_id):
     email to all users.
     """
 
+    # (early return done by prince to stop email notification for task or issue update dated- 15/12/2026)
+    HistoryChangeNotification.objects.filter(pk=notification_id).delete()
+    return False, []
+
     notification = HistoryChangeNotification.objects.select_for_update().get(pk=notification_id)
 
     # Custom Hardcode Filter
