@@ -6,8 +6,9 @@
 # Copyright (c) 2021-present Kaleidos INC
 
 from django.http import HttpResponse
+from django.db.models import Q
 from django.utils.translation import gettext as _
-from settings.constants import ADKRITY_MOBILE_APP_PROJECT_ID
+from settings.constants import ADKRITY_MOBILE_APP_PROJECT_ID, USERSTORY_STATUS_MAPPING
 
 from taiga.base.api.utils import get_object_or_error
 from taiga.base import filters, response
@@ -84,10 +85,23 @@ class TaskViewSet(AssignedToSignalMixin, OCCResourceMixin, VotedResourceMixin,
 
     def get_queryset(self):
         qs = super().get_queryset()
-        # solution done for removing closed task from list view when search is not there if search is there than closed task should also get searched. done only for project 5 and internal tool sprint and all task sprint.
+        # solution done for removing closed task from list view when search is not there if search is there than closed task should also get searched.
+        # done only for project 5 and internal tool sprint and all task sprint.
         if self.request.QUERY_PARAMS.get("project") == str(ADKRITY_MOBILE_APP_PROJECT_ID) and self.request.QUERY_PARAMS.get("milestone") in ["1", "12"] and not self.request.QUERY_PARAMS.get("q") and self.action != 'by_ref':
             closed_ids = list(TaskStatus.objects.filter(project_id=ADKRITY_MOBILE_APP_PROJECT_ID,is_closed=True).values_list("id", flat=True))
             qs = qs.exclude(status_id__in=closed_ids)
+
+            EXCLUDE_US_TASK_FROM_ALL_TASK_SPRINT = [104770, 66349, 77914, 73760, 79738, 100179, 63341, 71849, 104006, 104007, 86506, 104416, 67030, 90745, 88118, 103641, 100182, 94324, 88624, 86704, 87380, 84327, 85750, 84314, 84319, 104211]
+            # """userstory null or userstory status in Assigned, Ready for test, Push to prod"""
+            # allowed_us_status_ids = [USERSTORY_STATUS_MAPPING.get(ADKRITY_MOBILE_APP_PROJECT_ID).get('Assigned'),
+            #                          USERSTORY_STATUS_MAPPING.get(ADKRITY_MOBILE_APP_PROJECT_ID).get('Push to Prod'),
+            #                          USERSTORY_STATUS_MAPPING.get(ADKRITY_MOBILE_APP_PROJECT_ID).get('Ready for Test')]
+            # allowed_us_ids = list(UserStory.objects.filter(project_id=ADKRITY_MOBILE_APP_PROJECT_ID,
+            #                                                status_id__in=allowed_us_status_ids).values_list("id", flat=True))
+            # qs = qs.filter(Q(user_story_id__in=allowed_us_ids) | Q(user_story_id__isnull=True))
+
+            qs = qs.exclude(user_story_id__in=EXCLUDE_US_TASK_FROM_ALL_TASK_SPRINT)
+
         qs = qs.select_related("milestone",
                                "project",
                                "status",

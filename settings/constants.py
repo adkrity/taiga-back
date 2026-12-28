@@ -71,6 +71,10 @@ DESIGNER_MEDIA_FOLDER = 'dm'
 # DESIGNER_LAYOUT_FOLDER = 'layouts'
 # DESIGNER_PORTFOLIO_FOLDER = 'portfolio'
 
+USERSTORY_STATUS_MAPPING = {
+    ADKRITY_MOBILE_APP_PROJECT_ID: {"Assigned": 71, "Push to Prod": 72, "Ready for Test": 49}
+}
+
 CUSTOM_ATTRIBUTE_IDS = {
     "contact_number": 2,
     "connect_to_whatsapp": 31,
@@ -171,4 +175,8 @@ if settings.DEBUG:
         "pixel_id": 47,
         "pixel_sales_event": 48,
         "tags": 49,
+    }
+
+    USERSTORY_STATUS_MAPPING = {
+        ADKRITY_MOBILE_APP_PROJECT_ID: {"Assigned": 34, "Push to Prod": 35, "Ready for Test": 36}
     }
