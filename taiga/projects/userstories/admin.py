@@ -30,7 +30,7 @@ class RolePointsAdmin(admin.ModelAdmin):
 
 
 class UserStoryAdmin(admin.ModelAdmin):
-    list_display = ["project", "milestone",  "ref", "subject",]
+    list_display = ["id", "project", "milestone", "status", "ref", "subject",]
     list_display_links = ["ref", "subject",]
     inlines = [RolePointsInline, WatchedInline, VoteInline]
     raw_id_fields = ["project"]

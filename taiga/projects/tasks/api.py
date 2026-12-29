@@ -91,7 +91,7 @@ class TaskViewSet(AssignedToSignalMixin, OCCResourceMixin, VotedResourceMixin,
             closed_ids = list(TaskStatus.objects.filter(project_id=ADKRITY_MOBILE_APP_PROJECT_ID,is_closed=True).values_list("id", flat=True))
             qs = qs.exclude(status_id__in=closed_ids)
 
-            EXCLUDE_US_TASK_FROM_ALL_TASK_SPRINT = [104770, 66349, 77914, 73760, 79738, 100179, 63341, 71849, 104006, 104007, 86506, 104416, 67030, 90745, 88118, 103641, 100182, 94324, 88624, 86704, 87380, 84327, 85750, 84314, 84319, 104211]
+            EXCLUDE_US_TASK_FROM_ALL_TASK_SPRINT = [104770, 66349, 77914, 73760, 79738, 100179, 63341, 71849, 104006, 104007, 86506, 104416, 67030, 90745, 88118, 103641, 100182, 94324, 88624, 86704, 87380, 84327, 85750, 84314, 84319, 104211, 87451, 105005]
             # """userstory null or userstory status in Assigned, Ready for test, Push to prod"""
             # allowed_us_status_ids = [USERSTORY_STATUS_MAPPING.get(ADKRITY_MOBILE_APP_PROJECT_ID).get('Assigned'),
             #                          USERSTORY_STATUS_MAPPING.get(ADKRITY_MOBILE_APP_PROJECT_ID).get('Push to Prod'),

@@ -15,7 +15,7 @@ from . import models
 
 
 class TaskAdmin(admin.ModelAdmin):
-    list_display = ["project", "milestone", "user_story", "ref", "subject",]
+    list_display = ["project", "milestone", "user_story", "status", "ref", "subject",]
     list_display_links = ["ref", "subject",]
     inlines = [WatchedInline, VoteInline]
     raw_id_fields = ["project"]
